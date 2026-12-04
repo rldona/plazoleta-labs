@@ -40,6 +40,31 @@ function findCover(md: string, repo: string, branch: string) {
   return candidates[0] ? absolutize(candidates[0].url, repo, branch, "src") : null;
 }
 
+/**
+ * Un badge enlazado `[![alt](img)](link)` o una imagen `![alt](url)`, con el
+ * espacio previo. Cada parte es una clase negada seguida de su cierre, así que
+ * no hay dos formas de casar el mismo texto y el coste es lineal.
+ */
+const BADGE_TOKEN = /\s*(?:\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)|!\[[^\]]*\]\(([^)]*)\))/y;
+const BADGE_URL = /shields\.io|badge/;
+
+/** ¿La línea solo tiene badges (enlazados, o imágenes de shields.io/badge)? */
+function isBadgeLine(line: string) {
+  const token = new RegExp(BADGE_TOKEN);
+  let pos = 0;
+  let count = 0;
+  for (;;) {
+    token.lastIndex = pos;
+    const m = token.exec(line);
+    if (!m) break;
+    // Una imagen suelta solo cuenta si su URL es de un badge.
+    if (m[1] !== undefined && !BADGE_URL.test(m[1])) return false;
+    pos = token.lastIndex;
+    count++;
+  }
+  return count > 0 && line.slice(pos).trim() === "";
+}
+
 /** Quita la cabecera de GitHub: bloques centrados, H1, badges, separador e índice. */
 function stripHeader(md: string) {
   let out = md.replace(/\r\n/g, "\n");
@@ -48,7 +73,7 @@ function stripHeader(md: string) {
   out = out.replace(/^#\s+.*\n/m, "");
   out = out
     .split("\n")
-    .filter((line) => !/^\s*(\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)\s*|!\[[^\]]*\]\([^)]*(shields\.io|badge)[^)]*\)\s*)+$/.test(line))
+    .filter((line) => !isBadgeLine(line))
     .join("\n");
   // Índice: un encabezado "Contents"/"Contenido"/"Table of contents" seguido de una lista.
   out = out.replace(/^#{2,4}\s+(table of )?contents?\s*\n+((\s*[-*]\s+.*\n?)+)/gim, "");
