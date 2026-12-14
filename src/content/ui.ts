@@ -26,7 +26,7 @@ const es = {
     featured: "Destacados",
     all: "Todos los proyectos",
     contribute: "Participa",
-    studio: "El estudio",
+    studio: "Nosotros",
     services: "Servicios",
     work: "Trabajo",
     method: "Método",
@@ -38,8 +38,7 @@ const es = {
     signature: "Experimentamos en abierto.",
   },
   home: {
-    /** `mark` va con el subrayado de acento, como «contigo» en el titular de plazoleta.dev. */
-    h1: { before: "Un ", mark: "laboratorio", after: " donde probamos ideas antes de que sean productos." },
+    h1: { before: "Probamos ideas", mark: "en abierto" },
     intro:
       "Herramientas, apps y experimentos open source que salen del estudio. Algunos acaban siendo cosas que usamos cada día. Otros se quedan en el camino. Todos están en GitHub.",
     products: "productos mantenidos",
@@ -52,7 +51,7 @@ const es = {
     latestVersion: "última versión",
     viewProject: "Ver proyecto",
     commitsChart: "Commits por semana en las últimas 20 semanas",
-    now: "● Ahora en el laboratorio",
+    now: "Ahora en el laboratorio",
     play: "Juega en el navegador",
     playCta: "▶ JUGAR",
     contributeTitle: "¿Usas alguno? ¿Quieres contribuir?",
@@ -135,7 +134,7 @@ const en: Ui = {
     featured: "Featured",
     all: "All projects",
     contribute: "Get involved",
-    studio: "The studio",
+    studio: "About us",
     services: "Services",
     work: "Work",
     method: "Method",
@@ -147,7 +146,7 @@ const en: Ui = {
     signature: "We experiment in the open.",
   },
   home: {
-    h1: { before: "A ", mark: "lab", after: " where we try out ideas before they become products." },
+    h1: { before: "We test ideas", mark: "in the open" },
     intro:
       "Open source tools, apps and experiments that come out of the studio. Some end up being things we use every day. Others fall by the wayside. All of them are on GitHub.",
     products: "maintained products",
@@ -160,7 +159,7 @@ const en: Ui = {
     latestVersion: "latest version",
     viewProject: "View project",
     commitsChart: "Commits per week over the last 20 weeks",
-    now: "● Now in the lab",
+    now: "Now in the lab",
     play: "Play in your browser",
     playCta: "▶ PLAY",
     contributeTitle: "Using one of them? Want to contribute?",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Portada } from "@/components/portada";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Ago } from "@/components/ago";
@@ -55,9 +56,7 @@ export async function ProjectPage({ slug, lang }: { slug: string; lang: Lang }) 
       <header className="head">
         <div>
           <div className="title">
-            <div className="mark" aria-hidden>
-              {p.name[0].toUpperCase()}
-            </div>
+            <Portada slug={p.slug} />
             <h1>{p.name}</h1>
             <span className={`badge ${p.stage}`}>{STAGES[p.stage].label}</span>
           </div>
@@ -255,6 +254,7 @@ export async function ProjectPage({ slug, lang }: { slug: string; lang: Lang }) 
           <div className="rel">
             {related.map((r) => (
               <Link href={projectPath(lang, r.slug)} key={r.slug}>
+                <Portada slug={r.slug} />
                 <b>{r.name}</b>
                 <p>{r.description}</p>
               </Link>

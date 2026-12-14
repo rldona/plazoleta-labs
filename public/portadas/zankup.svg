@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4" cy="4" r="1.7" fill="#17151c"/></pattern>
+<g id="drawing" transform="rotate(0)"><circle cx="65" cy="-66" r="78" fill="#ffcf35" stroke="#17151c" stroke-width="6"/><path d="M-186 94-55-115 8-15 58-92 190 94Z" fill="#fff4d9" stroke="#17151c" stroke-width="6"/><path d="M-186 94-98-46-58-22-27-50 13 0 44-25 71 1 101-26 190 94Z" fill="#4881ff" stroke="#17151c" stroke-width="6"/><path d="M-178 55h86l29-48 30 117 44-79h79l25-36h67" fill="none" stroke="#17151c" stroke-width="18"/><path d="M-178 55h86l29-48 30 117 44-79h79l25-36h67" fill="none" stroke="#ffcf35" stroke-width="8"/></g>
+<filter id="ink" x="-25%" y="-25%" width="150%" height="150%"><feFlood flood-color="#17151c"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+</defs>
+<path fill="#30cca0" d="M0 0H720V450H0Z"/>
+<g transform="translate(360 225)">
+<g transform="scale(-1 1)"><path d="M-390 230 150-300H390L-130 230Z" fill="#a2ef8b" stroke="#17151c" stroke-width="0"/>
+<g opacity=".42"><circle cx="-285" cy="136" r="208" fill="url(#dots)" stroke="#17151c" stroke-width="0"/><circle cx="333" cy="-180" r="160" fill="url(#dots)" stroke="#17151c" stroke-width="0"/></g>
+<g transform="translate(230 -100) scale(0.825)"><path d="M0-40Q4-4 36 0Q4 4 0 40Q-4 4-36 0Q-4-4 0-40Z" fill="#fff4d9" stroke="#17151c" stroke-width="4"/></g><g transform="translate(-225 74) scale(0.625)"><path d="M0-40Q4-4 36 0Q4 4 0 40Q-4 4-36 0Q-4-4 0-40Z" fill="#ffcf35" stroke="#17151c" stroke-width="4"/></g><g transform="translate(-252 -85) scale(0.375)"><path d="M0-40Q4-4 36 0Q4 4 0 40Q-4 4-36 0Q-4-4 0-40Z" fill="#fff4d9" stroke="#17151c" stroke-width="4"/></g><g transform="translate(265 95) scale(0.35)"><path d="M0-40Q4-4 36 0Q4 4 0 40Q-4 4-36 0Q-4-4 0-40Z" fill="#fff4d9" stroke="#17151c" stroke-width="4"/></g>
+<path d="M-223-55l-42-9m43 27-26 5M221 66l42 9m-45 8 21 14" fill="none" stroke="#17151c" stroke-width="5"/></g>
+<use href="#drawing" x="12" y="13" filter="url(#ink)"/>
+<use href="#drawing"/>
+</g></svg>

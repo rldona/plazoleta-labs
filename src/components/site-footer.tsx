@@ -1,3 +1,4 @@
+import { Firma } from "./firma";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { getUi } from "@/content/ui";
@@ -19,9 +20,9 @@ const legal = "tap-target underline underline-offset-4 transition-colors hover:t
 
 /** Rutas de plazoleta.dev por idioma. */
 const PARENT_PATHS: Record<Lang, { studio: string; services: string; work: string; method: string; blog: string; legal: string; privacy: string }> = {
-  es: { studio: "/estudio", services: "/#servicios", work: "/trabajo", method: "/metodo", blog: "/blog", legal: "/aviso-legal", privacy: "/privacidad" },
+  es: { studio: "/nosotros", services: "/#servicios", work: "/trabajo", method: "/metodo", blog: "/blog", legal: "/aviso-legal", privacy: "/privacidad" },
   en: {
-    studio: "/en/studio",
+    studio: "/en/about",
     services: "/en#servicios",
     work: "/en/work",
     method: "/en/method",
@@ -119,7 +120,8 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       </div>
 
       {/* El `py-6` va fuera: `.wrap` fija su propio padding y se lo comería. */}
-      <div className="border-t border-line py-6">
+      <div className="wrap" aria-hidden><Firma nombre="Plazoleta" /></div>
+      <div className="relative border-t border-line bg-bg py-6">
         <div className="wrap flex flex-col justify-between gap-3 text-xs text-subtle sm:flex-row">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>© 2026 Plazoleta. {t.rights}</span>

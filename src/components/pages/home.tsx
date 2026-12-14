@@ -1,3 +1,5 @@
+import { Instrumento } from "@/components/instrumento";
+import { Portada } from "@/components/portada";
 import Link from "next/link";
 import { Ago } from "@/components/ago";
 import { Bars } from "@/components/bars";
@@ -25,35 +27,26 @@ export async function HomePage({ lang }: { lang: Lang }) {
   return (
     <>
       <section className="hero">
-        <div className="hero-papel" aria-hidden />
-        {/* Desde 1000px va a la derecha del texto; por debajo, encima del prompt. */}
-        <div className="hero-scope">
+        <Instrumento>
           <Scope nodos={cards.map((p) => ({ name: p.name, stage: p.stage }))} textos={getUi(lang).scope} />
-        </div>
+        </Instrumento>
         <div className="hero-texto">
-          <div className="prompt" aria-hidden>
-            <b>~/plazoleta</b> $ ls labs/
-            <span className="cursor" />
-          </div>
-          <h1>
-            {t.h1.before}
-            <span className="mark-accent mark-accent-draw">{t.h1.mark}</span>
-            {t.h1.after}
-          </h1>
+          <h1>{t.h1.before} <span>{t.h1.mark}</span></h1>
           <p>{t.intro}</p>
-          <div className="hero-meta">
-            <div>
-              <b>{count("product")}</b>
-              <span>{t.products}</span>
-            </div>
-            <div>
-              <b>{count("experiment")}</b>
-              <span>{t.experiments}</span>
-            </div>
-            <div>
-              <b>{cards.length}</b>
-              <span>{t.repos}</span>
-            </div>
+          <a className="btn primary" href="#todos">{getUi(lang).tabs.all} ↓</a>
+        </div>
+        <div className="hero-meta">
+          <div>
+            <b>{count("product")}</b>
+            <span>{t.products}</span>
+          </div>
+          <div>
+            <b>{count("experiment")}</b>
+            <span>{t.experiments}</span>
+          </div>
+          <div>
+            <b>{cards.length}</b>
+            <span>{t.repos}</span>
           </div>
         </div>
       </section>
@@ -61,6 +54,7 @@ export async function HomePage({ lang }: { lang: Lang }) {
       <section className="bento" id="proyectos" aria-label={t.featuredAria}>
         {featured && (
           <Link className="tile feat" href={projectPath(lang, featured.slug)}>
+            <Portada slug={featured.slug} />
             <div className="label">{t.featured}</div>
             <h2>{featured.name}</h2>
             <p>{featured.tagline ?? featured.description}</p>
@@ -127,13 +121,14 @@ export async function HomePage({ lang }: { lang: Lang }) {
             <div className="label">{t.play}</div>
             <h3>{p.name}</h3>
             <p>{p.playable!.pitch}</p>
-            <div className="screen">{t.playCta}</div>
+            <Portada slug={p.slug} />
+            <span className="screen">{t.playCta}</span>
           </a>
         ))}
       </section>
 
       <section className="all" id="todos">
-        <StageTabs lang={lang} items={cards.map(({ slug, name, language, stage, updatedAt }) => ({ slug, name, language, stage, updatedAt }))} />
+        <StageTabs lang={lang} items={cards.map(({ slug, name, description, language, stage, updatedAt }) => ({ slug, name, description, language, stage, updatedAt }))} />
       </section>
 
       <section className="contribute" id="participa">

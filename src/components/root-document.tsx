@@ -1,3 +1,4 @@
+import { MobileNav } from "@/components/mobile-nav";
 import { Inter, Space_Grotesk } from "next/font/google";
 import Link from "next/link";
 import { LangSwitch } from "@/components/lang-switch";
@@ -33,6 +34,20 @@ export function RootDocument({ lang, children }: Readonly<{ lang: Lang; children
   const t = getUi(lang);
   const parent = SITE.parent[lang];
 
+  const links = (
+    <>
+      <Link href={homeAnchor(lang, "proyectos")}>
+        {t.header.projects}
+      </Link>
+      <a href={SITE.github}>
+        GitHub
+      </a>
+      <a href={parent}>
+        plazoleta.dev ↗
+      </a>
+    </>
+  );
+
   return (
     <html lang={localeHtml[lang]} className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       {/* Es el layout raíz (vive fuera de app/ para compartirlo entre idiomas): aquí <head> es lo correcto. */}
@@ -51,20 +66,17 @@ export function RootDocument({ lang, children }: Readonly<{ lang: Lang; children
               Plazoleta <span className="labs">/ Labs</span>
             </Link>
             <nav className="topnav" aria-label={t.header.nav}>
-              <Link className="hide-sm" href={homeAnchor(lang, "proyectos")}>
-                {t.header.projects}
-              </Link>
-              <a className="hide-sm" href={SITE.github}>
-                GitHub
-              </a>
-              <a className="hide-xs" href={parent}>
-                plazoleta.dev ↗
-              </a>
-              <div className="controls">
-                <LangSwitch lang={lang} />
-                <ThemeToggle label={t.header.darkMode} />
-              </div>
+              {links}
             </nav>
+            <div className="controls">
+              <ThemeToggle label={t.header.darkMode} />
+              <LangSwitch lang={lang} />
+              <MobileNav label={t.header.nav}>
+                {links}
+                <Link href={homeAnchor(lang, "participa")}>{t.footer.contribute}</Link>
+              </MobileNav>
+              <Link className="btn primary" href={homeAnchor(lang, "participa")}>{t.footer.contribute} ↗</Link>
+            </div>
           </div>
         </header>
         <main id="contenido" className="wrap">

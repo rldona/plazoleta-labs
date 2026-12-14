@@ -4,7 +4,7 @@ import { useEffect, useRef, type PointerEvent } from "react";
 
 /**
  * El osciloscopio de la portada: una señal que ondula y un nodo por proyecto,
- * sobre el papel milimetrado de la cabecera (.hero-papel en globals.css). Los productos van sobre la señal (cuadro lleno); los
+ * en la pantalla del instrumento. Los productos van sobre la señal (cuadro lleno); los
  * experimentos flotan fuera, unidos por una línea de puntos, porque todavía no
  * han «aterrizado». Una línea de barrido en acento recorre la señal, enciende
  * el proyecto por el que pasa y lo nombra en la lectura; con el ratón encima,
@@ -178,8 +178,8 @@ export function Scope({ nodos, textos }: { nodos: NodoScope[]; textos: TextosSco
   }, [lista, reposo, textos]);
 
   function mover(e: PointerEvent<SVGSVGElement>) {
-    const r = e.currentTarget.getBoundingClientRect();
-    puntero.current = ((e.clientX - r.left) / r.width) * W;
+    const matriz = e.currentTarget.getScreenCTM();
+    if (matriz) puntero.current = new DOMPoint(e.clientX, e.clientY).matrixTransform(matriz.inverse()).x;
   }
 
   return (
@@ -235,8 +235,8 @@ export function Scope({ nodos, textos }: { nodos: NodoScope[]; textos: TextosSco
         <text x={X0 + 14} y={H - 18}>
           {textos.producto}
         </text>
-        <rect x={X0 + 100} y={H - 26} width={8} height={8} />
-        <text x={X0 + 114} y={H - 18}>
+        <rect x={X0 + 145} y={H - 26} width={8} height={8} />
+        <text x={X0 + 159} y={H - 18}>
           {textos.experimento}
         </text>
       </g>
