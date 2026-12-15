@@ -56,7 +56,7 @@ export async function ProjectPage({ slug, lang }: { slug: string; lang: Lang }) 
       <header className="head">
         <div>
           <div className="title">
-            <Portada slug={p.slug} />
+            <Portada slug={p.slug} sizes="145px" />
             <h1>{p.name}</h1>
             <span className={`badge ${p.stage}`}>{STAGES[p.stage].label}</span>
           </div>
