@@ -23,12 +23,17 @@ import "@/app/globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], display: "swap" });
 
-/**
- * Igual que en plazoleta.dev: el claro es el modo por defecto de la marca y
- * solo se va a oscuro si la persona lo eligió. Se resuelve antes del primer
- * pintado para que no haya destello.
- */
-const themeScript = `(function(){try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`;
+// Resolvemos el tema antes del primer pintado para evitar destellos.
+const themeScript = `
+(function(){
+  var theme;
+  try { theme = localStorage.getItem('theme'); } catch {}
+  var dark = theme !== 'light';
+  if (theme !== 'light' && theme !== 'dark') {
+    try { dark = !matchMedia('(prefers-color-scheme: light)').matches; } catch {}
+  }
+  if (dark) document.documentElement.classList.add('dark');
+})();`;
 
 export function RootDocument({ lang, children }: Readonly<{ lang: Lang; children: React.ReactNode }>) {
   const t = getUi(lang);

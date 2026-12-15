@@ -2,7 +2,7 @@
 
 Herramientas, apps y experimentos open source de [Plazoleta](https://plazoleta.dev), en **https://labs.plazoleta.dev**.
 
-Next.js 16 (App Router, Cache Components) con la identidad de plazoleta.dev: mismos tokens de color, Space Grotesk + Inter, modo claro por defecto y oscuro bajo demanda.
+Next.js 16 (App Router, Cache Components) con la identidad de plazoleta.dev: mismos tokens de color, Space Grotesk + Inter y tema del sistema al entrar. La elección manual guardada tiene prioridad. Si el navegador no indica ninguna preferencia, se usa el tema oscuro.
 
 ## Cómo funciona
 
